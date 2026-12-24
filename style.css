@@ -1,180 +1,316 @@
 
-/* Убираем стандартные отступы браузера у всех элементов */
+/* =========================================
+   NUMBER X COMPONENTS
+   Основные настройки сайта
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
 * {
-    margin: 0; /* Убираем внешние отступы */
-    padding: 0; /* Убираем внутренние отступы */
-    box-sizing: border-box; /* Учитываем границы и отступы внутри размеров элементов */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Настраиваем основные параметры всей страницы */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif; /* Устанавливаем основной шрифт */
-    color: #111; /* Устанавливаем тёмный цвет текста */
-    background-color: #fff; /* Устанавливаем белый фон сайта */
+    font-family: 'Montserrat', Arial, sans-serif;
+    background-color: #080808;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* Оформляем верхнюю панель сайта */
+/* =========================================
+   ШАПКА САЙТА
+========================================= */
+
 .header {
-    position: absolute; /* Размещаем шапку поверх главной фотографии */
-    top: 0; /* Прижимаем шапку к верхнему краю */
-    left: 0; /* Прижимаем шапку к левому краю */
-    width: 100%; /* Растягиваем шапку на всю ширину */
-    padding: 30px 5%; /* Добавляем внутренние отступы */
-    display: flex; /* Размещаем логотип и меню в одну строку */
-    justify-content: space-between; /* Раздвигаем логотип и меню */
-    align-items: center; /* Выравниваем элементы по вертикали */
-    z-index: 10; /* Размещаем шапку поверх фотографии и текста */
+    width: 100%;
+    min-height: 85px;
+    background-color: #f2f2f2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #d5d5d5;
 }
 
-/* Оформляем логотип */
-.logo {
-    color: #fff; /* Делаем текст логотипа белым */
-    text-decoration: none; /* Убираем подчёркивание ссылки */
-    font-size: 22px; /* Устанавливаем размер логотипа */
-    font-weight: bold; /* Делаем логотип жирным */
-    letter-spacing: 2px; /* Добавляем расстояние между буквами */
+/* Логотип в шапке */
+
+.header-logo {
+    display: flex;
+    align-items: center;
 }
 
-/* Оформляем меню навигации */
+.header-logo img {
+    width: 65px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* =========================================
+   НАВИГАЦИЯ
+========================================= */
+
 .navigation {
-    display: flex; /* Размещаем ссылки в одну строку */
-    gap: 30px; /* Добавляем расстояние между ссылками */
+    display: flex;
+    align-items: center;
+    gap: 45px;
 }
 
-/* Оформляем ссылки меню */
-.navigation a {
-    color: #fff; /* Делаем ссылки белыми */
-    text-decoration: none; /* Убираем подчёркивание */
-    font-size: 14px; /* Устанавливаем размер текста */
-    text-transform: uppercase; /* Делаем буквы заглавными */
+.navigation > a,
+.dropdown-button {
+    color: #111111;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: color 0.3s ease;
 }
 
-/* Создаём главный экран сайта */
-.hero {
-    position: relative; /* Создаём основу для размещения текста поверх фотографии */
-    height: 100vh; /* Делаем высоту экрана равной высоте окна браузера */
-    min-height: 500px; /* Устанавливаем минимальную высоту */
-    background-image: url("../images/main-photo.jpg"); /* Подключаем главную фотографию */
-    background-size: cover; /* Растягиваем фотографию без искажения пропорций */
-    background-position: center; /* Размещаем центр фотографии по центру экрана */
-    display: flex; /* Используем гибкое расположение элементов */
-    justify-content: center; /* Размещаем содержимое по горизонтали в центре */
-    align-items: center; /* Размещаем содержимое по вертикали в центре */
+.navigation > a:hover,
+.dropdown-button:hover {
+    color: #888888;
 }
 
-/* Создаём затемнение поверх фотографии */
-.hero-overlay {
-    position: absolute; /* Размещаем затемнение поверх фотографии */
-    inset: 0; /* Растягиваем затемнение на всю площадь главного экрана */
-    background: rgba(0, 0, 0, 0.3); /* Добавляем полупрозрачный чёрный слой */
+/* =========================================
+   ВЫПАДАЮЩЕЕ МЕНЮ
+========================================= */
+
+.dropdown {
+    position: relative;
 }
 
-/* Оформляем текст поверх фотографии */
-.hero-content {
-    position: relative; /* Размещаем текст поверх затемнения */
-    z-index: 1; /* Поднимаем текст над фотографией и затемнением */
-    text-align: center; /* Выравниваем текст по центру */
-    color: #fff; /* Делаем текст белым */
+.dropdown-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-/* Оформляем главное название бренда */
-.hero-content h1 {
-    font-size: clamp(40px, 8vw, 100px); /* Делаем размер заголовка адаптивным */
-    font-weight: bold; /* Делаем заголовок жирным */
-    letter-spacing: 5px; /* Увеличиваем расстояние между буквами */
+.dropdown-button span {
+    font-size: 18px;
 }
 
-/* Оформляем слоган под названием бренда */
-.hero-content p {
-    margin-top: 15px; /* Добавляем расстояние сверху */
-    font-size: 16px; /* Устанавливаем размер слогана */
-    letter-spacing: 4px; /* Раздвигаем буквы слогана */
+.dropdown-content {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: -15px;
+    min-width: 180px;
+    background-color: #f2f2f2;
+    padding: 12px 0;
+    margin-top: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 
-/* Оформляем секцию товаров */
-.products {
-    padding: 90px 5%; /* Добавляем отступы вокруг секции */
-    text-align: center; /* Выравниваем заголовок по центру */
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
-/* Оформляем заголовок товаров */
-.products h2 {
-    font-size: 28px; /* Устанавливаем размер заголовка */
-    margin-bottom: 50px; /* Добавляем расстояние до карточек */
-    letter-spacing: 3px; /* Раздвигаем буквы */
+.dropdown-content a {
+    display: block;
+    padding: 13px 20px;
+    color: #111111;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
 }
 
-/* Размещаем карточки товаров */
-.product-list {
-    display: grid; /* Используем сетку для карточек */
-    grid-template-columns: repeat(2, 1fr); /* Создаём две одинаковые колонки */
-    gap: 30px; /* Добавляем расстояние между карточками */
+.dropdown-content a:hover {
+    background-color: #dedede;
+    padding-left: 26px;
 }
 
-/* Оформляем карточки товаров */
-.product-card {
-    color: #111; /* Устанавливаем цвет текста */
-    text-decoration: none; /* Убираем подчёркивание ссылки */
-    text-align: left; /* Выравниваем текст по левому краю */
+/* =========================================
+   ГЛАВНЫЙ ЭКРАН
+========================================= */
+
+main {
+    flex: 1;
+    width: 100%;
 }
 
-/* Создаём временные блоки для фотографий товаров */
-.product-placeholder {
-    height: 400px; /* Устанавливаем высоту блока */
-    background-color: #eee; /* Устанавливаем светло-серый фон */
-    display: flex; /* Используем гибкое расположение текста */
-    justify-content: center; /* Выравниваем текст по горизонтали */
-    align-items: center; /* Выравниваем текст по вертикали */
-    font-size: 20px; /* Устанавливаем размер текста */
-    letter-spacing: 3px; /* Раздвигаем буквы */
-    color: #777; /* Делаем текст серым */
+.intro {
+    min-height: calc(100vh - 155px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
 }
 
-/* Оформляем название товара */
-.product-card h3 {
-    margin-top: 20px; /* Добавляем расстояние сверху */
-    font-size: 20px; /* Устанавливаем размер названия */
+/* Большой логотип */
+
+.big-logo {
+    width: min(450px, 80%);
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 35px;
+    filter: drop-shadow(0 0 25px rgba(255,255,255,0.05));
 }
 
-/* Оформляем ссылку подробнее */
-.product-card p {
-    margin-top: 10px; /* Добавляем расстояние сверху */
-    font-size: 14px; /* Устанавливаем размер текста */
+/* Название бренда */
+
+.brand-name {
+    font-size: clamp(25px, 4vw, 48px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #ffffff;
+    text-transform: uppercase;
 }
 
-/* Оформляем нижнюю часть сайта */
+/* =========================================
+   ПОДВАЛ САЙТА
+========================================= */
+
 .footer {
-    padding: 30px 5%; /* Добавляем внутренние отступы */
-    text-align: center; /* Выравниваем текст по центру */
-    background-color: #111; /* Устанавливаем тёмный фон */
-    color: #fff; /* Делаем текст белым */
-    font-size: 13px; /* Уменьшаем размер текста */
+    min-height: 70px;
+    background-color: #111111;
+    border-top: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 7%;
+    gap: 20px;
 }
 
-/* Настраиваем отображение сайта на мобильных устройствах */
-@media (max-width: 700px) {
+.footer-left p {
+    color: #888888;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.footer-right span {
+    color: #aaaaaa;
+    font-size: 11px;
+}
+
+.footer-right a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.footer-right a:hover {
+    transform: translateY(-4px);
+}
+
+.footer-right img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(0) invert(1);
+}
+
+/* =========================================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+========================================= */
+
+@media (max-width: 768px) {
+
     .header {
-        padding: 20px 5%; /* Уменьшаем отступы шапки */
-        flex-direction: column; /* Размещаем логотип и меню друг под другом */
-        gap: 20px; /* Добавляем расстояние между логотипом и меню */
+        min-height: 75px;
+        padding: 0 5%;
+    }
+
+    .header-logo img {
+        width: 50px;
     }
 
     .navigation {
-        gap: 15px; /* Уменьшаем расстояние между ссылками */
-        flex-wrap: wrap; /* Разрешаем ссылкам переноситься на следующую строку */
-        justify-content: center; /* Выравниваем ссылки по центру */
+        gap: 18px;
     }
 
-    .navigation a {
-        font-size: 11px; /* Уменьшаем размер текста меню */
+    .navigation > a,
+    .dropdown-button {
+        font-size: 10px;
+        letter-spacing: 0.5px;
     }
 
-    .product-list {
-        grid-template-columns: 1fr; /* Размещаем товары в одну колонку */
+    .dropdown-content {
+        left: -30px;
+        min-width: 150px;
     }
 
-    .product-placeholder {
-        height: 300px; /* Уменьшаем высоту блоков товаров */
+    .intro {
+        min-height: calc(100vh - 145px);
+    }
+
+    .big-logo {
+        width: 75%;
+    }
+
+    .brand-name {
+        letter-spacing: 2px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .footer-right {
+        justify-content: center;
     }
 }
 
+/* =========================================
+   МАЛЕНЬКИЕ ЭКРАНЫ
+========================================= */
+
+@media (max-width: 420px) {
+
+    .header {
+        flex-direction: column;
+        padding: 15px 10px;
+        gap: 15px;
+    }
+
+    .navigation {
+        gap: 16px;
+    }
+
+    .navigation > a,
+    .dropdown-button {
+        font-size: 9px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+
+    .footer-left p {
+        font-size: 9px;
+    }
+}
