@@ -171,7 +171,7 @@ font-family: 'IBM Plex Sans', sans-serif;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -55%);
-    z-index: 1;
+    z-index: 2;
     pointer-events: auto;
 
     /* Постоянный тёмно-серый цвет */
@@ -180,26 +180,23 @@ font-family: 'IBM Plex Sans', sans-serif;
 
 .brand-name {
     position: relative;
-    z-index: 2;
+    z-index: 1;
+
     font-size: clamp(25px, 4vw, 48px);
     font-weight: 800;
     letter-spacing: 5px;
-    color: #080808;
     text-transform: uppercase;
     cursor: pointer;
 
-    transition:
-        color 0.7s ease,
-        text-shadow 0.7s ease;
+    color: #080808;
+    transition: color 1s ease;
 }
 
-/* Плавное свечение текста при наведении */
+/* Плавное изменение цвета букв без внешнего свечения */
 .intro:has(.big-logo:hover) .brand-name,
 .intro:has(.brand-name:hover) .brand-name {
     color: #ffffff;
-    text-shadow:
-        0 0 5px rgba(255, 255, 255, 0.5),
-        0 0 14px rgba(255, 255, 255, 0.4);
+    text-shadow: none;
 }
 
 /* =========================================
