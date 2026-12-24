@@ -332,3 +332,12 @@ font-family: 'IBM Plex Sans', sans-serif;
         font-size: 9px;
     }
 }
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ — ПОЯВЛЕНИЕ BRAND NAME
+========================================= */
+
+@media (hover: none) and (pointer: coarse) {
+    .intro:active .brand-name {
+        color: #ffffff;
+    }
+}
