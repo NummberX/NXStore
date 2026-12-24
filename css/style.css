@@ -341,3 +341,139 @@ font-family: 'IBM Plex Sans', sans-serif;
         color: #ffffff;
     }
 }
+
+
+
+/* =========================================
+   CONTACTS PAGE
+   Страница контактов
+========================================= */
+
+.contacts {
+    min-height: calc(100vh - 155px);
+    background-color: #080808;
+    color: #ffffff;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 100px 7% 50px;
+}
+
+/* Основной контейнер страницы */
+
+.contacts-content {
+    width: 100%;
+    max-width: 1100px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   ЗАГОЛОВОК СТРАНИЦЫ
+========================================= */
+
+.contacts-title {
+    font-size: clamp(35px, 5vw, 60px);
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 90px;
+}
+
+/* =========================================
+   ОСНОВНАЯ ИНФОРМАЦИЯ
+========================================= */
+
+/* Текст для оформления заказа */
+
+.contacts-main p {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 2;
+}
+
+/* Ссылка на Telegram */
+
+.contacts-main a {
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px solid #ffffff;
+
+    transition:
+        color 0.6s ease,
+        border-color 0.6s ease;
+}
+
+/* Изменение цвета Telegram при наведении */
+
+.contacts-main a:hover {
+    color: #888888;
+    border-color: #888888;
+}
+
+/* =========================================
+   ИНФОРМАЦИЯ О ДОСТАВКЕ
+========================================= */
+
+.contacts-delivery {
+    margin-top: 30px;
+}
+
+/* =========================================
+   НИЖНЯЯ НАДПИСЬ
+   Сделано в Санкт-Петербурге
+========================================= */
+
+.contacts-bottom {
+    margin-top: auto;
+    padding-top: 180px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #888888;
+}
+
+/* =========================================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* Основные отступы страницы */
+
+    .contacts {
+        min-height: calc(100vh - 145px);
+        padding: 70px 7% 35px;
+    }
+
+    /* Заголовок */
+
+    .contacts-title {
+        margin-bottom: 65px;
+        letter-spacing: 3px;
+    }
+
+    /* Основной текст */
+
+    .contacts-main p {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    /* Отступ перед информацией о доставке */
+
+    .contacts-delivery {
+        margin-top: 25px;
+    }
+
+    /* Нижняя надпись */
+
+    .contacts-bottom {
+        padding-top: 140px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+}
