@@ -1,2 +1,3 @@
 # NXStore
 buystuff
+index главная
