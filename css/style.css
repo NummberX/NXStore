@@ -165,12 +165,19 @@ main {
 
 /* Большой логотип */
 
+/* Большой логотип */
+
 .big-logo {
     width: min(450px, 80%);
     height: auto;
     object-fit: contain;
     margin-bottom: 35px;
-    filter: drop-shadow(0 0 25px rgba(255,255,255,0.05));
+
+    /* Серый цвет в обычном состоянии */
+    filter: brightness(0) saturate(100%)
+            invert(35%);
+
+    transition: filter 0.4s ease;
 }
 
 /* Название бренда */
@@ -182,13 +189,20 @@ main {
     color: #555555;
     text-transform: uppercase;
     cursor: pointer;
+
     transition: color 0.4s ease, text-shadow 0.4s ease;
 }
 
-/* Свечение при наведении на текст или большое лого */
+/* Общий эффект при наведении на логотип или текст */
 
-.intro:has(.brand-name:hover) .brand-name,
-.intro:has(.big-logo:hover) .brand-name {
+.intro:has(.big-logo:hover) .big-logo,
+.intro:has(.brand-name:hover) .big-logo {
+    filter: brightness(0) invert(0.95)
+            drop-shadow(0 0 12px rgba(242, 242, 242, 0.4));
+}
+
+.intro:has(.big-logo:hover) .brand-name,
+.intro:has(.brand-name:hover) .brand-name {
     color: #f2f2f2;
     text-shadow: 0 0 12px rgba(242, 242, 242, 0.35);
 }
