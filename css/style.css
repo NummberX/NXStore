@@ -178,9 +178,10 @@ font-family: 'IBM Plex Sans', sans-serif;
     filter: brightness(0) saturate(100%) invert(12%);
 }
 
+/* Название бренда перед PNG */
 .brand-name {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 
     font-size: clamp(25px, 4vw, 48px);
     font-weight: 800;
@@ -188,11 +189,11 @@ font-family: 'IBM Plex Sans', sans-serif;
     text-transform: uppercase;
     cursor: pointer;
 
-    color: #080808;
+    color: transparent;
     transition: color 1s ease;
 }
 
-/* Плавное изменение цвета букв без внешнего свечения */
+/* Плавное проявление белого текста */
 .intro:has(.big-logo:hover) .brand-name,
 .intro:has(.brand-name:hover) .brand-name {
     color: #ffffff;
