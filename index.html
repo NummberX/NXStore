@@ -1,47 +1,73 @@
-<!DOCTYPE html> <!-- Сообщаем браузеру, что используем современный HTML5 -->
-<html lang="ru"> <!-- Начало HTML-документа и указание русского языка -->
 
-<head> <!-- Начало служебной части сайта -->
-    <meta charset="UTF-8"> <!-- Поддержка русских букв и других символов -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация сайта под телефоны и планшеты -->
-    <meta name="description" content="Официальный сайт нашего магазина"> <!-- Краткое описание сайта для поисковых систем -->
-    <title>Главная | Название сайта</title> <!-- Название вкладки браузера -->
+<!DOCTYPE html> <!-- Объявляем стандарт HTML5 -->
+<html lang="ru"> <!-- Начинаем документ на русском языке -->
+
+<head> <!-- Начало служебной части -->
+    <meta charset="UTF-8"> <!-- Устанавливаем кодировку -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация под мобильные устройства -->
+    <meta name="description" content="Официальный сайт NUMBER X COMPONENTS"> <!-- Описание сайта -->
+    <title>№X COMPONENTS</title> <!-- Название вкладки браузера -->
+    <link rel="stylesheet" href="css/style.css"> <!-- Подключаем таблицу стилей -->
 </head> <!-- Конец служебной части -->
 
 <body> <!-- Начало видимой части сайта -->
 
-    <header> <!-- Шапка сайта -->
-        <div class="logo">NUMBER X COMPONENTS</div> <!-- Название или логотип компании -->
+    <header class="header"> <!-- Верхняя шапка сайта -->
 
-       <nav> <!-- Начало навигационного меню -->
-    <a href="main.html">ГЛАВНАЯ</a> <!-- Переход на главную страницу -->
-    <a href="product-1.html">CAGE №1</a> <!-- Переход на страницу первого товара -->
-    <a href="product-2.html">CAGE №2</a> <!-- Переход на страницу второго товара -->
-    <a href="contact.html">КОНТАКТЫS</a> <!-- Переход на страницу заказа -->
-</nav> <!-- Конец навигационного меню -->
-    </header> <!-- Конец шапки сайта -->
+        <a href="index.html" class="header-logo"> <!-- Ссылка с логотипом на главную -->
+            <img src="images/logo.png" alt="NUMBER X COMPONENTS"> <!-- Изображение маленького логотипа бренда -->
+        </a> <!-- Конец ссылки логотипа -->
 
-    <main> <!-- Основное содержимое страницы -->
+        <nav class="navigation"> <!-- Главное меню сайта -->
+            <a href="index.html">ГЛАВНАЯ</a> <!-- Ссылка на главную -->
 
-        <section class="hero"> <!-- Главный экран сайта -->
-            <h1>Добро пожаловать!</h1> <!-- Главный заголовок сайта -->
+            <div class="dropdown"> <!-- Контейнер раскрывающегося меню -->
+                <button class="dropdown-button" type="button">КАТАЛОГ<span>⌄</span></button> <!-- Кнопка открытия каталога -->
 
-            <p>Здесь будет основная информация о нашем предложении.</p> <!-- Краткий текст о компании или товаре -->
+                <div class="dropdown-content"> <!-- Выпадающий список товаров -->
+                    <a href="cage-1.html">CAGE №1</a> <!-- Ссылка на первый продукт -->
+                    <a href="cage-2.html">CAGE №2</a> <!-- Ссылка на второй продукт -->
+                </div> <!-- Конец выпадающего списка -->
+            </div> <!-- Конец контейнера каталога -->
 
-            <a href="product-1.html"> <!-- Ссылка на страницу товара -->
-                <button>CAGE №1</button> <!-- Кнопка перехода к товару -->
-            </a> <!-- Конец ссылки -->
-           <a href="product-2.html"> <!-- Ссылка на страницу товара -->
-                <button>CAGE №2</button> <!-- Кнопка перехода к товару -->
-            </a> <!-- Конец ссылки -->
-        </section> <!-- Конец главного экрана -->
+            <a href="contact.html">КОНТАКТЫ</a> <!-- Ссылка на контакты -->
+        </nav> <!-- Конец главного меню -->
+
+    </header> <!-- Конец верхней шапки -->
+
+    <main> <!-- Основное содержимое сайта -->
+
+       <section class="intro"> <!-- Главный информационный блок -->
+
+    <img src="images/logo-main.png" alt="NUMBER X COMPONENTS" class="big-logo"> <!-- Большое изображение логотипа -->
+
+    <h1 class="brand-name">NUMBER X COMPONENTS</h1> <!-- Крупное название бренда под логотипом -->
+
+</section> <!-- Конец главного информационного блока -->
 
     </main> <!-- Конец основного содержимого -->
 
-    <footer> <!-- Нижняя часть сайта -->
-        <p>© 2026 NUMBER X COMPONENTS. Все права защищены.</p> <!-- Информация об авторских правах -->
-    </footer> <!-- Конец подвала сайта -->
+    <footer class="footer"> <!-- Нижняя шапка сайта -->
 
-</body> <!-- Конец видимой части сайта -->
+        <div class="footer-left"> <!-- Левая часть подвала -->
+            <p>© 2026 NUMBER X COMPONENTS. Все права защищены.</p> <!-- Информация об авторских правах -->
+        </div> <!-- Конец левой части -->
+
+        <div class="footer-right"> <!-- Правая часть подвала -->
+            <span>Мы в социальных сетях:</span> <!-- Подпись социальных сетей -->
+
+            <a href="https://t.me/namhkerb" target="_blank" rel="noopener noreferrer" aria-label="Telegram"> <!-- Ссылка на Telegram -->
+                <img src="images/telegram.svg" alt="Telegram"> <!-- Изображение иконки Telegram -->
+            </a> <!-- Конец ссылки Telegram -->
+
+            <a href="https://instagram.com/_berkhman" target="_blank" rel="noopener noreferrer" aria-label="Instagram"> <!-- Ссылка на Instagram -->
+                <img src="images/instagram.svg" alt="Instagram"> <!-- Изображение иконки Instagram -->
+            </a> <!-- Конец ссылки Instagram -->
+
+        </div> <!-- Конец правой части -->
+
+    </footer> <!-- Конец нижней шапки -->
+
+</body> <!-- Конец видимой части -->
 
 </html> <!-- Конец HTML-документа -->
