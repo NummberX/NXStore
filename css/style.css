@@ -144,14 +144,10 @@ font-family: 'IBM Plex Sans', sans-serif;
     padding-left: 26px;
 }
 
+
 /* =========================================
    ГЛАВНЫЙ ЭКРАН
 ========================================= */
-
-main {
-    flex: 1;
-    width: 100%;
-}
 
 .intro {
     min-height: calc(100vh - 155px);
@@ -161,54 +157,70 @@ main {
     justify-content: center;
     text-align: center;
     padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
 }
 
-/* Большой логотип */
-
-/* Большой логотип */
+/* Большой логотип под текстом */
 
 .big-logo {
-    width: min(450px, 80%);
+    width: min(750px, 95%);
     height: auto;
     object-fit: contain;
-    margin-bottom: 35px;
 
-    /* Серый цвет в обычном состоянии */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+
+    z-index: 1;
+    pointer-events: auto;
+
     filter: brightness(0) saturate(100%)
             invert(35%);
 
     transition: filter 0.4s ease;
 }
 
-/* Название бренда */
+/* Основная надпись поверх логотипа */
 
 .brand-name {
+    position: relative;
+    z-index: 2;
+
     font-size: clamp(25px, 4vw, 48px);
     font-weight: 800;
     letter-spacing: 5px;
+
     color: #555555;
     text-transform: uppercase;
     cursor: pointer;
 
-    transition: color 0.4s ease, text-shadow 0.4s ease;
+    transition:
+        color 0.4s ease,
+        text-shadow 0.4s ease,
+        -webkit-text-stroke 0.4s ease;
 }
 
-/* Общий эффект при наведении на логотип или текст */
+/* Свечение логотипа */
 
 .intro:has(.big-logo:hover) .big-logo,
 .intro:has(.brand-name:hover) .big-logo {
-    filter: brightness(0) invert(0.95)
-            drop-shadow(0 0 12px rgba(242, 242, 242, 0.4));
+    filter:
+        brightness(0) invert(0.95)
+        drop-shadow(0 0 12px rgba(242, 242, 242, 0.4));
 }
+
+/* Свечение текста и чёрный контур */
 
 .intro:has(.big-logo:hover) .brand-name,
 .intro:has(.brand-name:hover) .brand-name {
     color: #f2f2f2;
-    text-shadow: 0 0 12px rgba(242, 242, 242, 0.35);
-}
 
-.brand-name:hover {
-    color: #f2f2f2;
+    -webkit-text-stroke: 0.7px #080808;
+
+    text-shadow:
+        0 0 12px rgba(242, 242, 242, 0.35);
 }
 
 /* =========================================
