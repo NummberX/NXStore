@@ -587,7 +587,7 @@ main {
 }
 .custom-order {
     margin-top: 60px;
-    padding-left: 22px;
+    padding-left: -22px;
     font-weight: 300;
     line-height: 1.6;
     color: #888888;
