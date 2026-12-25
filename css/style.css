@@ -181,7 +181,7 @@ font-family: 'IBM Plex Sans', sans-serif;
 /* Название бренда перед PNG */
 .brand-name {
     position: relative;
-    z-index: 2;
+    z-index: 3;
 
     font-size: clamp(25px, 4vw, 48px);
     font-weight: 800;
