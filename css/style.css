@@ -200,6 +200,23 @@ font-family: 'IBM Plex Sans', sans-serif;
     text-shadow: none;
 }
 
+.header-description {
+    margin-top: 20px;
+    font-size: 11px;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+.header-description p {
+    margin: 0;
+}
+
+.header-notice {
+    margin-top: 8px !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 /* =========================================
    ПОДВАЛ САЙТА
 ========================================= */
