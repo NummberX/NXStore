@@ -543,6 +543,7 @@ main {
     display: block;
 }
 
+
 .gallery-navigation {
     display: flex;
     align-items: center;
@@ -553,11 +554,28 @@ main {
 }
 
 .gallery-arrow {
-    background: none;
-    border: none;
+    background: transparent;
+    border: 1px solid #555555;
+    color: #ffffff;
     cursor: pointer;
     font-size: 22px;
-    padding: 5px 10px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+.gallery-arrow:hover {
+    color: #888888;
+    border-color: #888888;
+}
+
+#imageCounter {
+    color: #888888;
+    font-size: 13px;
+    letter-spacing: 2px;
 }
 
 /* ОПИСАНИЕ */
