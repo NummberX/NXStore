@@ -587,8 +587,10 @@ main {
 }
 .custom-order {
     margin-top: 60px;
-    font-weight: 500;
+    padding-left: 22px;
+    font-weight: 300;
     line-height: 1.6;
+    color: #888888;
 }
 
 /* МОБИЛЬНАЯ ВЕРСИЯ */
